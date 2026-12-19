@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "AccessAIble"
+  },
+  "nav": {
+    "home": "Home",
+    "task": "Start a review",
+    "reports": "Reports",
+    "switchLanguage": "Language"
+  },
+  "landing": {
+    "title": "Review a site for the people who use it",
+    "intro": "AccessAIble opens the site you name, tries the forms and application steps, and writes one report about user experience and accessibility. It is meant for site owners who want practical suggestions without needing a background in interface design.",
+    "checksTitle": "What a run checks",
+    "checksBody": "A run looks at whether people can find the next step, fill the form, and finish the task. It also checks accessibility on desktop and phone-sized layouts, in more than one browser.",
+    "proceedsTitle": "How a run proceeds",
+    "proceedsBody": "You submit the site and the path a user should follow. AccessAIble waits its turn, then works through the review. When it finishes, the progress page stays available and you can open the report.",
+    "providesTitle": "What you provide",
+    "providesBody": "Give the site address, the workflow you expect users to follow, and any field values the review should type, including a test login when the site needs one. You can add a second workflow and choose English or Traditional Chinese for the report.",
+    "warningTitle": "Test records can remain on the target site",
+    "warningBody": "A run uses the live site. Fake applicant records can stay in that site's database after the review. You will be asked to acknowledge this before a run can start.",
+    "start": "Start a review",
+    "reports": "Open reports"
+  },
+  "task": {
+    "title": "Start a review",
+    "intro": "Describe the site and the path a user should follow. AccessAIble uses the live address, so test records can remain on that site.",
+    "urlLabel": "Site address",
+    "urlPlaceholder": "https://example.gov/apply",
+    "urlPrivateWarning": "This address looks local or private. AccessAIble reviews public sites. You can keep editing, but the review cannot start until the address is public.",
+    "urlPrivateBlocked": "Start is refused while the address is still local or private.",
+    "userStepsLabel": "What a user should do",
+    "userStepsHint": "In ordinary sentences, describe how someone opens the site, fills the form, and finishes.",
+    "fieldsTitle": "Field values",
+    "fieldsHint": "Name the fields the review should fill, including a test login when the site needs one.",
+    "fieldName": "Field name",
+    "fieldValue": "Value",
+    "addField": "Add a field",
+    "removeField": "Remove",
+    "optionalTitle": "Optional second workflow",
+    "optionalHint": "Another valid path, or a case you want tried on purpose. Leave this blank to skip it.",
+    "languageLabel": "Report language",
+    "languageEn": "English",
+    "languageZh": "Traditional Chinese",
+    "ackLabel": "I understand that fake applicant records can remain in the target site's database.",
+    "start": "Start",
+    "starting": "Starting…",
+    "needAck": "Acknowledge the leftover-records warning before starting.",
+    "needUrl": "Enter the site address.",
+    "needUserSteps": "Describe what a user should do.",
+    "createError": "The review could not be started. The server may be unavailable, or it may not offer this request yet."
+  },
+  "progress": {
+    "title": "Review progress",
+    "queued": "This review is waiting to start.",
+    "runsAhead": "Reviews ahead: {{count}}",
+    "running": "This review is running.",
+    "round": "Round",
+    "viewport": "Browser setup",
+    "statusLine": "Status",
+    "finished": "This review has finished.",
+    "openReport": "Open the report",
+    "cancel": "Cancel",
+    "cancelling": "Cancelling…",
+    "cancelled": "This review was discarded. No report was kept.",
+    "unavailable": "This review is unavailable.",
+    "loadError": "Progress could not be loaded. The server may be unavailable, or it may not offer this request yet.",
+    "cancelError": "The review could not be cancelled. The server may be unavailable, or it may not offer this request yet.",
+    "backToForm": "Start another review",
+    "rounds": {
+      "predefined": "Standard checks",
+      "happy_path": "What a user should do",
+      "optional": "Optional workflow",
+      "freestyle": "Further review"
+    },
+    "viewports": {
+      "desktop-chromium": "Desktop Chromium",
+      "desktop-webkit": "Desktop WebKit",
+      "phone-chromium": "Phone Chromium",
+      "phone-webkit": "Phone WebKit"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "intro": "This list shows the reviews started in this browser. Anyone who has a report link can open that report.",
+    "empty": "This browser has not started a review yet.",
+    "open": "Open report",
+    "unavailable": "Unavailable",
+    "checking": "Checking saved reviews…",
+    "loadError": "Saved reviews could not be checked. The server may be unavailable, or it may not offer this request yet.",
+    "start": "Start a review"
+  },
+  "report": {
+    "title": "Report",
+    "stored": "The report object was stored.",
+    "imagesTitle": "Images named by the report",
+    "objectTitle": "Stored object",
+    "unavailable": "This report is unavailable.",
+    "loadError": "The report could not be loaded. The server may be unavailable, or it may not offer this request yet.",
+    "backToList": "Back to reports"
+  }
+}

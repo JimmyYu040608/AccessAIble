@@ -1,15 +1,21 @@
 import { Route, Routes } from "react-router"
+import AppLayout from "./components/AppLayout"
 import LandingPage from "./pages/LandingPage"
-import TasksPage from "./pages/TaskPage"
+import TaskPage from "./pages/TaskPage"
+import ProgressPage from "./pages/ProgressPage"
+import ReportListPage from "./pages/ReportListPage"
 import ReportPage from "./pages/ReportPage"
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/tasks" element={<TasksPage />} />
-      <Route path="/tasks/:taskId" element={<TasksPage />} />
-      <Route path="/reports/:taskId" element={<ReportPage />} />
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/tasks" element={<TaskPage />} />
+        <Route path="/tasks/:taskId" element={<ProgressPage />} />
+        <Route path="/reports" element={<ReportListPage />} />
+        <Route path="/reports/:taskId" element={<ReportPage />} />
+      </Route>
     </Routes>
   )
 }

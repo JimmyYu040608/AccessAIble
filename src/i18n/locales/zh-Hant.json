@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "AccessAIble"
+  },
+  "nav": {
+    "home": "首頁",
+    "task": "開始審查",
+    "reports": "報告",
+    "switchLanguage": "語言"
+  },
+  "landing": {
+    "title": "從使用者的角度審查網站",
+    "intro": "AccessAIble 會開啟你指定的網站，實際操作表單與申請步驟，並撰寫一份關於使用體驗與無障礙的報告。這項服務適合希望獲得實用建議、但不一定熟悉介面設計的網站負責人。",
+    "checksTitle": "審查會檢查甚麼",
+    "checksBody": "審查會查看使用者能否找到下一步、填寫表單並完成任務，也會在桌面版與手機尺寸的版面，以及多於一種瀏覽器中，檢查無障礙表現。",
+    "proceedsTitle": "審查如何進行",
+    "proceedsBody": "你提交網站，以及使用者應遵循的操作流程。AccessAIble 會先排隊等候，再進行審查。審查完成後，進度頁面仍然保留，你可以開啟報告。",
+    "providesTitle": "你需要提供甚麼",
+    "providesBody": "請提供網站網址、你預期使用者遵循的流程，以及審查時需要輸入的欄位內容；如網站需要登入，亦請提供測試登入資料。你可以加入第二條流程，並選擇以英文或繁體中文撰寫報告。",
+    "warningTitle": "測試紀錄可能留在目標網站",
+    "warningBody": "審查會在實際運作的網站上進行。虛構的申請紀錄可能在審查後仍留在該網站的資料庫。開始前，你需要確認已了解這一點。",
+    "start": "開始審查",
+    "reports": "查看報告"
+  },
+  "task": {
+    "title": "開始審查",
+    "intro": "請描述網站，以及使用者應遵循的操作流程。AccessAIble 會使用實際運作的網址，因此測試紀錄可能留在該網站。",
+    "urlLabel": "網站網址",
+    "urlPlaceholder": "https://example.gov/apply",
+    "urlPrivateWarning": "這個網址看起來是本機或私人網絡地址。AccessAIble 只審查公開網站。你可以繼續編輯，但網址必須是公開地址，審查才能開始。",
+    "urlPrivateBlocked": "網址仍是本機或私人網絡地址時，無法開始審查。",
+    "userStepsLabel": "預期操作流程",
+    "userStepsHint": "請用一般句子，說明使用者如何開啟網站、填寫表單並完成流程。",
+    "fieldsTitle": "欄位內容",
+    "fieldsHint": "列出審查需要填寫的欄位；如網站需要登入，亦請包括測試登入資料。",
+    "fieldName": "欄位名稱",
+    "fieldValue": "內容",
+    "addField": "新增欄位",
+    "removeField": "移除",
+    "optionalTitle": "選填的第二條流程",
+    "optionalHint": "另一條有效流程，或你希望刻意測試的情況。留空即略過。",
+    "languageLabel": "報告語言",
+    "languageEn": "英文",
+    "languageZh": "繁體中文",
+    "ackLabel": "我明白虛構的申請紀錄可能留在目標網站的資料庫中。",
+    "start": "開始",
+    "starting": "正在開始…",
+    "needAck": "開始前，請先確認已了解測試紀錄可能會留下。",
+    "needUrl": "請輸入網站網址。",
+    "needUserSteps": "請描述預期操作流程。",
+    "createError": "無法開始審查。伺服器可能暫時無法使用，或尚未支援這項請求。"
+  },
+  "progress": {
+    "title": "審查進度",
+    "queued": "這項審查正在等候開始。",
+    "runsAhead": "前面尚有 {{count}} 項審查",
+    "running": "這項審查正在進行。",
+    "round": "階段",
+    "viewport": "瀏覽器設定",
+    "statusLine": "狀態",
+    "finished": "這項審查已完成。",
+    "openReport": "開啟報告",
+    "cancel": "取消",
+    "cancelling": "正在取消…",
+    "cancelled": "這項審查已捨棄，沒有保留報告。",
+    "unavailable": "無法取得這項審查。",
+    "loadError": "無法載入進度。伺服器可能暫時無法使用，或尚未支援這項請求。",
+    "cancelError": "無法取消審查。伺服器可能暫時無法使用，或尚未支援這項請求。",
+    "backToForm": "開始另一項審查",
+    "rounds": {
+      "predefined": "標準檢查",
+      "happy_path": "正常流程",
+      "optional": "選填流程",
+      "freestyle": "進一步審查"
+    },
+    "viewports": {
+      "desktop-chromium": "桌面 Chromium",
+      "desktop-webkit": "桌面 WebKit",
+      "phone-chromium": "手機 Chromium",
+      "phone-webkit": "手機 WebKit"
+    }
+  },
+  "reports": {
+    "title": "報告",
+    "intro": "這份清單顯示在此瀏覽器中開始的審查。任何持有報告連結的人，都可以開啟該報告。",
+    "empty": "此瀏覽器尚未開始任何審查。",
+    "open": "開啟報告",
+    "unavailable": "無法取得",
+    "checking": "正在檢查已儲存的審查…",
+    "loadError": "無法檢查已儲存的審查。伺服器可能暫時無法使用，或尚未支援這項請求。",
+    "start": "開始審查"
+  },
+  "report": {
+    "title": "報告",
+    "stored": "報告物件已儲存。",
+    "imagesTitle": "報告中列出的圖片",
+    "objectTitle": "已儲存的物件",
+    "unavailable": "無法取得這份報告。",
+    "loadError": "無法載入報告。伺服器可能暫時無法使用，或尚未支援這項請求。",
+    "backToList": "返回報告清單"
+  }
+}
