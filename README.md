@@ -23,10 +23,10 @@ The target users are business people and vibe-coders who want to review a site t
 | Page | Route | Role |
 | --- | --- | --- |
 | Landing | `/` | Explains the product and leads to a review and the report list |
-| Task form | `/tasks` | Collects the task inputs |
-| Progress | `/tasks/:taskId` | Polls one task and offers cancel or the finished report |
-| Report list | `/reports` | Lists the tasks this browser has started |
-| Report | `/reports/:taskId` | Renders one stored report object |
+| Task form | `/tasks` | Collects the site address, expected user flow, field values, optional second workflow, report language, and leftover-records acknowledgment |
+| Progress | `/tasks/:taskId` | Polls one task, shows the inferred round and browser-setup table, and offers cancel or the finished report |
+| Report list | `/reports` | Lists the tasks this browser has started, with site, status, report language, and a progress or report link |
+| Report | `/reports/:taskId` | Renders the provisional report layout for one stored report object and the images it names |
 
 The browser calls the API at `http://127.0.0.1:8000`. Those calls live in `src/api/client.ts` and use the task routes, including the nested report and report-image routes. The HTTP contract is `docs/API.md` in the AccessAIble-Backend repository. The report list is the task ids this browser has stored. Interface strings are in `src/i18n/locales/en.json` and `src/i18n/locales/zh-Hant.json`. The supported interface languages are listed in `src/i18n/uiLanguage.ts`. The header language menu reads that list. Page components are in `src/pages/`.
 
@@ -45,7 +45,7 @@ AccessAIble/
 │   │   ├── client.ts            HTTP calls to the backend
 │   │   └── types.ts             Request and response types
 │   ├── components/
-│   │   ├── ui/                  Shared button, card, input, and menu
+│   │   ├── ui/                  Shared button, card, input, menu, and form controls
 │   │   ├── AppLayout.tsx        Header and page shell
 │   │   └── LanguageSwitcher.tsx Interface language menu
 │   ├── i18n/
@@ -56,9 +56,9 @@ AccessAIble/
 │   │   └── uiLanguage.ts        Supported UI languages and saved choice
 │   ├── pages/
 │   │   ├── LandingPage.tsx      Product explanation and entry links
-│   │   ├── ProgressPage.tsx     Polls one task and offers cancel
+│   │   ├── ProgressPage.tsx     Polls one task, shows case progress, and offers cancel
 │   │   ├── ReportListPage.tsx   Tasks this browser has started
-│   │   ├── ReportPage.tsx       Renders one stored report
+│   │   ├── ReportPage.tsx       Provisional layout for one stored report
 │   │   └── TaskPage.tsx         Collects the task inputs
 │   ├── App.tsx                  Route table
 │   ├── index.css                Global styles
@@ -89,5 +89,5 @@ Start AccessAIble-Backend as well when you want the pages to create, poll, cance
 
 - Glossary terms are temporary. Revise them until the UI wording is natural and concise. The current glossary only proposes that some phrases, such as "expected user flow" (is used to refer to "happy path"), should stay stable.
 - The predefined round workflow, and the scope and instructions of the freestyle round, are not confirmed.
-- The report schema and the frontend report component structure are not developed.
+- The report schema is not decided. The report page uses a provisional layout until that schema exists.
 - The AI connection and AI workflow are not set up, including the AI entry point.

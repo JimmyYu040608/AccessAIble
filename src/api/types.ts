@@ -41,7 +41,6 @@ export type Task = {
   optionalWorkflow: string
   reportLanguage: ReportLanguage
   warningAcknowledged: boolean
-  files: string[]
   state: TaskState
   tasksAhead: number
   round: string

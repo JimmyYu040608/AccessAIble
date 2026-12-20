@@ -43,8 +43,9 @@ export default function LanguageSwitcher() {
         render={
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="icon-sm"
+            className="text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground"
             aria-label={t("nav.switchLanguage")}
           />
         }

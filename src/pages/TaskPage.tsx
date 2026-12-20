@@ -1,12 +1,34 @@
 import { useState, type FormEvent } from "react"
-import { useNavigate } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { useTranslation } from "react-i18next"
+import { Plus } from "lucide-react"
 import { createTask } from "@/api/client"
 import type { ReportLanguage, TaskField } from "@/api/types"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { Checkbox } from "@/components/ui/checkbox"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { appendTaskId } from "@/taskIds"
 import { isLocalOrPrivateUrl } from "@/privateAddress"
+import { cn } from "cn"
 
 type FieldRow = TaskField & { id: string }
 
@@ -61,6 +83,14 @@ export default function TaskPage() {
       return [emptyField(`field-${nextFieldNumber}`)]
     })
     setNextFieldNumber((current) => current + 1)
+  }
+
+  // Keeps the chosen report language when the toggle group would otherwise clear
+  function changeReportLanguage(nextValue: string[]) {
+    const nextLanguage = nextValue[0]
+    if (nextLanguage === "en" || nextLanguage === "zh-Hant") {
+      setReportLanguage(nextLanguage)
+    }
   }
 
   // Submits the form when the warning is acknowledged and the URL is public
@@ -123,104 +153,181 @@ export default function TaskPage() {
   }
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={onSubmit}>
+    <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h1 className="font-heading text-2xl font-medium tracking-tight">
-          {t("task.title")}
-        </h1>
-        <p className="text-muted-foreground">{t("task.intro")}</p>
+        <p className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
+          {t("task.eyebrow")}
+        </p>
+        <h1 className="font-heading text-3xl font-semibold tracking-tight">{t("task.title")}</h1>
+        <p className="max-w-2xl text-muted-foreground">{t("task.intro")}</p>
       </div>
 
-      <label className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium">{t("task.urlLabel")}</span>
-        <Input
-          value={url}
-          onChange={(event) => setUrl(event.target.value)}
-          placeholder={t("task.urlPlaceholder")}
-          autoComplete="url"
-        />
-        {privateUrl ? (
-          <span className="text-sm text-destructive">{t("task.urlPrivateWarning")}</span>
-        ) : null}
-      </label>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <Card className="rounded-md">
+          <CardContent>
+            <form className="flex flex-col gap-6" onSubmit={onSubmit}>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="site-address">{t("task.urlLabel")}</Label>
+                <p className="text-sm text-muted-foreground">{t("task.urlHint")}</p>
+                <Input
+                  id="site-address"
+                  className="h-10 bg-card"
+                  value={url}
+                  onChange={(event) => setUrl(event.target.value)}
+                  placeholder={t("task.urlPlaceholder")}
+                  autoComplete="url"
+                />
+                {privateUrl ? (
+                  <span className="text-sm text-destructive">{t("task.urlPrivateWarning")}</span>
+                ) : null}
+              </div>
 
-      <label className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium">{t("task.expectedUserFlowLabel")}</span>
-        <span className="text-sm text-muted-foreground">{t("task.expectedUserFlowHint")}</span>
-        <textarea
-          className="min-h-28 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          value={expectedUserFlow}
-          onChange={(event) => setExpectedUserFlow(event.target.value)}
-        />
-      </label>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="expected-user-flow">{t("task.expectedUserFlowLabel")}</Label>
+                <p className="text-sm text-muted-foreground">{t("task.expectedUserFlowHint")}</p>
+                <Textarea
+                  id="expected-user-flow"
+                  className="min-h-28 bg-card"
+                  value={expectedUserFlow}
+                  onChange={(event) => setExpectedUserFlow(event.target.value)}
+                />
+              </div>
 
-      <fieldset className="flex flex-col gap-3">
-        <legend className="text-sm font-medium">{t("task.fieldsTitle")}</legend>
-        <p className="text-sm text-muted-foreground">{t("task.fieldsHint")}</p>
-        {fields.map((field) => (
-          <div key={field.id} className="grid gap-2 rounded-lg border p-3 md:grid-cols-[1fr_1fr_auto]">
-            <Input
-              value={field.name}
-              onChange={(event) => updateField(field.id, "name", event.target.value)}
-              placeholder={t("task.fieldName")}
-              aria-label={t("task.fieldName")}
-            />
-            <Input
-              value={field.value}
-              onChange={(event) => updateField(field.id, "value", event.target.value)}
-              placeholder={t("task.fieldValue")}
-              aria-label={t("task.fieldValue")}
-            />
-            <Button type="button" variant="outline" onClick={() => removeField(field.id)}>
-              {t("task.removeField")}
-            </Button>
-          </div>
-        ))}
-        <Button type="button" variant="outline" onClick={addField}>
-          {t("task.addField")}
-        </Button>
-      </fieldset>
+              <fieldset className="flex flex-col gap-3">
+                <legend className="text-sm font-medium">{t("task.fieldsTitle")}</legend>
+                <p className="text-sm text-muted-foreground">{t("task.fieldsHint")}</p>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{t("task.fieldName")}</TableHead>
+                      <TableHead>{t("task.fieldValue")}</TableHead>
+                      <TableHead className="w-24">
+                        <span className="sr-only">{t("task.removeField")}</span>
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {fields.map((field) => (
+                      <TableRow key={field.id}>
+                        <TableCell className="whitespace-normal">
+                          <Input
+                            className="h-9 bg-card"
+                            value={field.name}
+                            onChange={(event) => updateField(field.id, "name", event.target.value)}
+                            placeholder={t("task.fieldName")}
+                            aria-label={t("task.fieldName")}
+                          />
+                        </TableCell>
+                        <TableCell className="whitespace-normal">
+                          <Input
+                            className="h-9 bg-card"
+                            value={field.value}
+                            onChange={(event) => updateField(field.id, "value", event.target.value)}
+                            placeholder={t("task.fieldValue")}
+                            aria-label={t("task.fieldValue")}
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            onClick={() => removeField(field.id)}
+                          >
+                            {t("task.removeField")}
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                <Button type="button" variant="outline" className="h-10 self-start px-4" onClick={addField}>
+                  <Plus data-icon="inline-start" />
+                  {t("task.addField")}
+                </Button>
+              </fieldset>
 
-      <label className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium">{t("task.optionalTitle")}</span>
-        <span className="text-sm text-muted-foreground">{t("task.optionalHint")}</span>
-        <textarea
-          className="min-h-24 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          value={optionalWorkflow}
-          onChange={(event) => setOptionalWorkflow(event.target.value)}
-        />
-      </label>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="optional-workflow">{t("task.optionalTitle")}</Label>
+                <p className="text-sm text-muted-foreground">{t("task.optionalHint")}</p>
+                <Textarea
+                  id="optional-workflow"
+                  className="min-h-24 bg-card"
+                  value={optionalWorkflow}
+                  onChange={(event) => setOptionalWorkflow(event.target.value)}
+                  placeholder={t("task.optionalPlaceholder")}
+                />
+              </div>
 
-      <label className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium">{t("task.languageLabel")}</span>
-        <select
-          className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          value={reportLanguage}
-          onChange={(event) => setReportLanguage(event.target.value as ReportLanguage)}
-        >
-          <option value="en">{t("task.languageEn")}</option>
-          <option value="zh-Hant">{t("task.languageZh")}</option>
-        </select>
-      </label>
+              <div className="flex flex-col gap-1.5">
+                <Label>{t("task.languageLabel")}</Label>
+                <ToggleGroup
+                  value={[reportLanguage]}
+                  onValueChange={changeReportLanguage}
+                  variant="outline"
+                  spacing={2}
+                >
+                  <ToggleGroupItem value="en" className="h-10 px-4">
+                    {t("task.languageEn")}
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="zh-Hant" className="h-10 px-4">
+                    {t("task.languageZh")}
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              </div>
 
-      <label className="flex items-start gap-2 text-sm">
-        <input
-          type="checkbox"
-          className="mt-1"
-          checked={acknowledged}
-          onChange={(event) => setAcknowledged(event.target.checked)}
-        />
-        <span>{t("task.ackLabel")}</span>
-      </label>
+              <Alert className="rounded-md border-warning-border bg-warning px-3 py-3 text-warning-foreground">
+                <AlertDescription className="flex items-start gap-2 text-warning-foreground">
+                  <span className="flex h-5 shrink-0 items-center">
+                    <Checkbox
+                      id="ack-warning"
+                      checked={acknowledged}
+                      onCheckedChange={(checked) => setAcknowledged(checked === true)}
+                    />
+                  </span>
+                  <Label htmlFor="ack-warning" className="font-normal leading-5 text-warning-foreground">
+                    {t("task.ackLabel")}
+                  </Label>
+                </AlertDescription>
+              </Alert>
 
-      {privateUrl ? (
-        <p className="text-sm text-destructive">{t("task.urlPrivateBlocked")}</p>
-      ) : null}
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+              {privateUrl ? (
+                <p className="text-sm text-destructive">{t("task.urlPrivateBlocked")}</p>
+              ) : null}
+              {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
-      <Button type="submit" disabled={!canStart}>
-        {submitting ? t("task.starting") : t("task.start")}
-      </Button>
-    </form>
+              <div className="flex flex-wrap justify-end gap-2">
+                <Link to="/" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-10 px-4")}>
+                  {t("task.cancel")}
+                </Link>
+                <Button type="submit" size="lg" className="h-10 px-4" disabled={!canStart}>
+                  {submitting ? t("task.starting") : t("task.start")}
+                </Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+
+        <div className="flex flex-col gap-4">
+          <Card className="rounded-md">
+            <CardHeader>
+              <CardTitle>{t("task.nextTitle")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ol className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+                <li>{t("task.nextStep1")}</li>
+                <li>{t("task.nextStep2")}</li>
+                <li>{t("task.nextStep3")}</li>
+              </ol>
+            </CardContent>
+          </Card>
+          <Card className="rounded-md">
+            <CardHeader>
+              <CardTitle>{t("task.limitsTitle")}</CardTitle>
+              <CardDescription>{t("task.limitsBody")}</CardDescription>
+            </CardHeader>
+          </Card>
+        </div>
+      </div>
+    </div>
   )
 }
