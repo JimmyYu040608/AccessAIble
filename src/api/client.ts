@@ -44,7 +44,7 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
 export async function createRun(input: CreateRunInput): Promise<CreateRunResponse> {
   const body = new FormData()
   body.append("url", input.url)
-  body.append("happyPath", input.userSteps)
+  body.append("expectedUserFlow", input.expectedUserFlow)
   body.append("fields", JSON.stringify(input.fields))
   body.append("optionalWorkflow", input.optionalWorkflow)
   body.append("reportLanguage", input.reportLanguage)

@@ -14,9 +14,9 @@
     "checksTitle": "What a run checks",
     "checksBody": "A run looks at whether people can find the next step, fill the form, and finish the task. It also checks accessibility on desktop and phone-sized layouts, in more than one browser.",
     "proceedsTitle": "How a run proceeds",
-    "proceedsBody": "You submit the site and the path a user should follow. AccessAIble waits its turn, then works through the review. When it finishes, the progress page stays available and you can open the report.",
+    "proceedsBody": "You submit the site and the expected user flow. AccessAIble waits its turn, then works through the review. When it finishes, the progress page stays available and you can open the report.",
     "providesTitle": "What you provide",
-    "providesBody": "Give the site address, the workflow you expect users to follow, and any field values the review should type, including a test login when the site needs one. You can add a second workflow and choose English or Traditional Chinese for the report.",
+    "providesBody": "Give the site address, the expected user flow, and any field values the review should type, including a test login when the site needs one. You can add a second workflow and choose English or Traditional Chinese for the report.",
     "warningTitle": "Test records can remain on the target site",
     "warningBody": "A run uses the live site. Fake applicant records can stay in that site's database after the review. You will be asked to acknowledge this before a run can start.",
     "start": "Start a review",
@@ -24,13 +24,13 @@
   },
   "task": {
     "title": "Start a review",
-    "intro": "Describe the site and the path a user should follow. AccessAIble uses the live address, so test records can remain on that site.",
+    "intro": "Describe the site and the expected user flow. AccessAIble uses the live address, so test records can remain on that site.",
     "urlLabel": "Site address",
     "urlPlaceholder": "https://example.gov/apply",
     "urlPrivateWarning": "This address looks local or private. AccessAIble reviews public sites. You can keep editing, but the review cannot start until the address is public.",
     "urlPrivateBlocked": "Start is refused while the address is still local or private.",
-    "userStepsLabel": "What a user should do",
-    "userStepsHint": "In ordinary sentences, describe how someone opens the site, fills the form, and finishes.",
+    "expectedUserFlowLabel": "Expected user flow",
+    "expectedUserFlowHint": "In ordinary sentences, describe the expected user flow: how someone opens the site, fills the form, and finishes.",
     "fieldsTitle": "Field values",
     "fieldsHint": "Name the fields the review should fill, including a test login when the site needs one.",
     "fieldName": "Field name",
@@ -47,7 +47,7 @@
     "starting": "Starting…",
     "needAck": "Acknowledge the leftover-records warning before starting.",
     "needUrl": "Enter the site address.",
-    "needUserSteps": "Describe what a user should do.",
+    "needExpectedUserFlow": "Describe the expected user flow.",
     "createError": "The review could not be started. The server may be unavailable, or it may not offer this request yet."
   },
   "progress": {
@@ -69,7 +69,7 @@
     "backToForm": "Start another review",
     "rounds": {
       "predefined": "Standard checks",
-      "happy_path": "What a user should do",
+      "expected_user_flow": "Expected user flow",
       "optional": "Optional workflow",
       "freestyle": "Further review"
     },

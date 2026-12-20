@@ -4,6 +4,8 @@
 
 [System overview](docs/system-overview.md)
 
+[Glossary](docs/glossary.md)
+
 ## What the project is
 
 AccessAIble is a website that reviews another website for user experience and accessibility.
@@ -26,7 +28,47 @@ The target users are business people and vibe-coders who want to review a site t
 | Report list | `/reports` | Lists the runs this browser has started |
 | Report | `/reports/:taskId` | Renders one stored report object |
 
-The browser calls the API at `http://127.0.0.1:8000`. Those calls live in `src/api/client.ts`. Interface strings are in `src/i18n/locales/en.json` and `src/i18n/locales/zh-Hant.json`. The supported interface languages are listed in `src/i18n/uiLanguage.ts`. The header language menu reads that list. Page components are in `src/pages/`.
+The browser calls the API at `http://127.0.0.1:8000`. Those calls live in `src/api/client.ts`. The HTTP contract is `docs/API.md` in the AccessAIble-Backend repository. Interface strings are in `src/i18n/locales/en.json` and `src/i18n/locales/zh-Hant.json`. The supported interface languages are listed in `src/i18n/uiLanguage.ts`. The header language menu reads that list. Page components are in `src/pages/`.
+
+## Repository structure
+
+```text
+AccessAIble/
+├── docs/
+│   ├── glossary.md              Preferred product names
+│   ├── open-questions.md        Unconfirmed workflow and schema items
+│   └── system-overview.md       High-level system description
+├── public/
+│   └── favicon.svg              Site icon
+├── src/
+│   ├── api/
+│   │   ├── client.ts            HTTP calls to the backend
+│   │   └── types.ts             Request and response types
+│   ├── components/
+│   │   ├── ui/                  Shared button, card, input, and menu
+│   │   ├── AppLayout.tsx        Header and page shell
+│   │   └── LanguageSwitcher.tsx Interface language menu
+│   ├── i18n/
+│   │   ├── locales/
+│   │   │   ├── en.json          English interface strings
+│   │   │   └── zh-Hant.json     Traditional Chinese interface strings
+│   │   ├── i18n.ts              i18n setup
+│   │   └── uiLanguage.ts        Supported UI languages and saved choice
+│   ├── pages/
+│   │   ├── LandingPage.tsx      Product explanation and entry links
+│   │   ├── ProgressPage.tsx     Polls one run and offers cancel
+│   │   ├── ReportListPage.tsx   Runs this browser has started
+│   │   ├── ReportPage.tsx       Renders one stored report
+│   │   └── TaskPage.tsx         Collects the run inputs
+│   ├── App.tsx                  Route table
+│   ├── index.css                Global styles
+│   ├── main.tsx                 App entry
+│   ├── privateAddress.ts        Local and private URL check
+│   └── taskIds.ts               Task ids kept in this browser
+├── index.html                   Vite HTML entry
+├── package.json                 Scripts and dependencies
+└── vite.config.ts               Vite, React, and Tailwind setup
+```
 
 ## How to start
 
@@ -41,4 +83,11 @@ The site is then available at [http://localhost:5173/](http://localhost:5173/). 
 
 If port 5173 is already in use, Vite picks the next free port and shows that URL instead.
 
-Start AccessAIble-Backend as well when you want the pages to create, poll, cancel, or load a run. The API allows requests from `http://localhost:5173`.
+Start AccessAIble-Backend as well when you want the pages to create, poll, cancel, or load a run. The API allows requests from `http://localhost:5173`. A created run stays queued until the backend worker exists.
+
+## TODO
+
+- Glossary terms are temporary. Revise them until the UI wording is natural and concise. The current glossary only proposes that some phrases, such as "expected user flow" (is used to refer to "happy path"), should stay stable.
+- The predefined round workflow, and the scope and instructions of the freestyle round, are not confirmed.
+- The report schema and the frontend report component structure are not developed.
+- The AI connection and AI workflow are not set up, including the AI entry point.

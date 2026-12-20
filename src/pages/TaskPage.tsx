@@ -20,7 +20,7 @@ export default function TaskPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [url, setUrl] = useState("")
-  const [userSteps, setUserSteps] = useState("")
+  const [expectedUserFlow, setExpectedUserFlow] = useState("")
   const [fields, setFields] = useState<FieldRow[]>([emptyField("field-1")])
   const [nextFieldNumber, setNextFieldNumber] = useState(2)
   const [optionalWorkflow, setOptionalWorkflow] = useState("")
@@ -34,7 +34,7 @@ export default function TaskPage() {
   const canStart =
     acknowledged &&
     url.trim() !== "" &&
-    userSteps.trim() !== "" &&
+    expectedUserFlow.trim() !== "" &&
     !privateUrl &&
     !submitting
 
@@ -65,31 +65,40 @@ export default function TaskPage() {
 
   // Submits the form when the warning is acknowledged and the URL is public
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    // Keep the browser from reloading the page on form submit
     event.preventDefault()
+    // Clear any error left from a previous submit attempt
     setError("")
 
+    // Stop if the URL is empty
     if (!url.trim()) {
       setError(t("task.needUrl"))
       return
     }
-    if (!userSteps.trim()) {
-      setError(t("task.needUserSteps"))
+    // Stop if the expected user flow is empty
+    if (!expectedUserFlow.trim()) {
+      setError(t("task.needExpectedUserFlow"))
       return
     }
+    // Stop if the URL points at a local or private address
     if (privateUrl) {
       setError(t("task.urlPrivateBlocked"))
       return
     }
+    // Stop if the warning checkbox is not checked
     if (!acknowledged) {
       setError(t("task.needAck"))
       return
     }
 
+    // Disable the start button while the run is being created
     setSubmitting(true)
     try {
+      // Send the trimmed form values to the backend and wait for the new run
       const created = await createRun({
         url: url.trim(),
-        userSteps: userSteps.trim(),
+        expectedUserFlow: expectedUserFlow.trim(),
+        // Drop blank field rows, then trim the remaining name and value
         fields: fields
           .filter((field) => field.name.trim() || field.value.trim())
           .map((field) => ({
@@ -100,11 +109,15 @@ export default function TaskPage() {
         reportLanguage,
         warningAcknowledged: acknowledged,
       })
+      // Remember the new task id so it can be listed later
       appendTaskId(created.taskId)
+      // Open the page for the run that was just created
       navigate(`/tasks/${created.taskId}`)
     } catch {
+      // Show a generic error if creating the run failed
       setError(t("task.createError"))
     } finally {
+      // Re-enable the start button whether the request succeeded or failed
       setSubmitting(false)
     }
   }
@@ -132,12 +145,12 @@ export default function TaskPage() {
       </label>
 
       <label className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium">{t("task.userStepsLabel")}</span>
-        <span className="text-sm text-muted-foreground">{t("task.userStepsHint")}</span>
+        <span className="text-sm font-medium">{t("task.expectedUserFlowLabel")}</span>
+        <span className="text-sm text-muted-foreground">{t("task.expectedUserFlowHint")}</span>
         <textarea
           className="min-h-28 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          value={userSteps}
-          onChange={(event) => setUserSteps(event.target.value)}
+          value={expectedUserFlow}
+          onChange={(event) => setExpectedUserFlow(event.target.value)}
         />
       </label>
 
