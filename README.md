@@ -2,8 +2,6 @@
 
 ## Documentation
 
-[System overview](docs/system-overview.md)
-
 [Glossary](docs/glossary.md)
 
 ## What the project is
