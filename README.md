@@ -23,12 +23,12 @@ The target users are business people and vibe-coders who want to review a site t
 | Page | Route | Role |
 | --- | --- | --- |
 | Landing | `/` | Explains the product and leads to a review and the report list |
-| Task form | `/tasks` | Collects the run inputs |
-| Progress | `/tasks/:taskId` | Polls one run and offers cancel or the finished report |
-| Report list | `/reports` | Lists the runs this browser has started |
+| Task form | `/tasks` | Collects the task inputs |
+| Progress | `/tasks/:taskId` | Polls one task and offers cancel or the finished report |
+| Report list | `/reports` | Lists the tasks this browser has started |
 | Report | `/reports/:taskId` | Renders one stored report object |
 
-The browser calls the API at `http://127.0.0.1:8000`. Those calls live in `src/api/client.ts`. The HTTP contract is `docs/API.md` in the AccessAIble-Backend repository. Interface strings are in `src/i18n/locales/en.json` and `src/i18n/locales/zh-Hant.json`. The supported interface languages are listed in `src/i18n/uiLanguage.ts`. The header language menu reads that list. Page components are in `src/pages/`.
+The browser calls the API at `http://127.0.0.1:8000`. Those calls live in `src/api/client.ts` and use the task routes, including the nested report and report-image routes. The HTTP contract is `docs/API.md` in the AccessAIble-Backend repository. The report list is the task ids this browser has stored. Interface strings are in `src/i18n/locales/en.json` and `src/i18n/locales/zh-Hant.json`. The supported interface languages are listed in `src/i18n/uiLanguage.ts`. The header language menu reads that list. Page components are in `src/pages/`.
 
 ## Repository structure
 
@@ -56,10 +56,10 @@ AccessAIble/
 │   │   └── uiLanguage.ts        Supported UI languages and saved choice
 │   ├── pages/
 │   │   ├── LandingPage.tsx      Product explanation and entry links
-│   │   ├── ProgressPage.tsx     Polls one run and offers cancel
-│   │   ├── ReportListPage.tsx   Runs this browser has started
+│   │   ├── ProgressPage.tsx     Polls one task and offers cancel
+│   │   ├── ReportListPage.tsx   Tasks this browser has started
 │   │   ├── ReportPage.tsx       Renders one stored report
-│   │   └── TaskPage.tsx         Collects the run inputs
+│   │   └── TaskPage.tsx         Collects the task inputs
 │   ├── App.tsx                  Route table
 │   ├── index.css                Global styles
 │   ├── main.tsx                 App entry
@@ -83,7 +83,7 @@ The site is then available at [http://localhost:5173/](http://localhost:5173/). 
 
 If port 5173 is already in use, Vite picks the next free port and shows that URL instead.
 
-Start AccessAIble-Backend as well when you want the pages to create, poll, cancel, or load a run. The API allows requests from `http://localhost:5173`. A created run stays queued until the backend worker exists.
+Start AccessAIble-Backend as well when you want the pages to create, poll, cancel, or load a task or report. The API allows requests from `http://localhost:5173`. A created task stays queued until the backend worker exists.
 
 ## TODO
 

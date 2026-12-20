@@ -1,21 +1,21 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
-import { ApiError, getRunStatus } from "@/api/client"
+import { ApiError, getTask } from "@/api/client"
 import { buttonVariants } from "@/components/ui/button"
 import { readTaskIds } from "@/taskIds"
 import { cn } from "cn"
 
-type ListedRun = {
+type ListedTask = {
   taskId: string
   unavailable: boolean
 }
 
-// Lists the runs this browser started and marks missing ones as unavailable
+// Lists the tasks this browser started and marks missing ones as unavailable
 export default function ReportListPage() {
   const { t } = useTranslation()
   const [taskIds] = useState(() => readTaskIds())
-  const [runs, setRuns] = useState<ListedRun[]>([])
+  const [tasks, setTasks] = useState<ListedTask[]>([])
   const [checking, setChecking] = useState(() => readTaskIds().length > 0)
   const [loadError, setLoadError] = useState("")
 
@@ -27,13 +27,13 @@ export default function ReportListPage() {
     let stopped = false
 
     // Checks each stored id against the status route
-    async function loadRuns() {
-      const next: ListedRun[] = []
+    async function loadTasks() {
+      const next: ListedTask[] = []
       let sawError = false
 
       for (const taskId of taskIds) {
         try {
-          await getRunStatus(taskId)
+          await getTask(taskId)
           next.push({ taskId, unavailable: false })
         } catch (error) {
           if (error instanceof ApiError && error.status === 404) {
@@ -48,12 +48,12 @@ export default function ReportListPage() {
       if (stopped) {
         return
       }
-      setRuns(next)
+      setTasks(next)
       setLoadError(sawError ? t("reports.loadError") : "")
       setChecking(false)
     }
 
-    void loadRuns()
+    void loadTasks()
 
     return () => {
       stopped = true
@@ -72,7 +72,7 @@ export default function ReportListPage() {
       {checking ? <p>{t("reports.checking")}</p> : null}
       {loadError ? <p className="text-destructive">{loadError}</p> : null}
 
-      {!checking && runs.length === 0 ? (
+      {!checking && tasks.length === 0 ? (
         <div className="flex flex-col gap-3">
           <p>{t("reports.empty")}</p>
           <Link to="/tasks" className={cn(buttonVariants(), "self-start")}>
@@ -81,19 +81,19 @@ export default function ReportListPage() {
         </div>
       ) : null}
 
-      {!checking && runs.length > 0 ? (
+      {!checking && tasks.length > 0 ? (
         <ul className="flex flex-col gap-2">
-          {runs.map((run) => (
+          {tasks.map((task) => (
             <li
-              key={run.taskId}
+              key={task.taskId}
               className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2"
             >
-              <span className="font-mono text-sm">{run.taskId}</span>
-              {run.unavailable ? (
+              <span className="font-mono text-sm">{task.taskId}</span>
+              {task.unavailable ? (
                 <span className="text-sm text-muted-foreground">{t("reports.unavailable")}</span>
               ) : (
                 <Link
-                  to={`/reports/${run.taskId}`}
+                  to={`/reports/${task.taskId}`}
                   className={cn(buttonVariants({ variant: "outline" }))}
                 >
                   {t("reports.open")}

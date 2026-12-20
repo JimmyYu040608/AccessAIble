@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
 import { useTranslation } from "react-i18next"
-import { ApiError, cancelRun, getRunStatus } from "@/api/client"
-import type { RunStatus } from "@/api/types"
+import { ApiError, cancelTask, getTask } from "@/api/client"
+import type { Task } from "@/api/types"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { removeTaskId } from "@/taskIds"
 import { cn } from "cn"
 
 const POLL_MS = 1000
 
-// Shows queue position or live status for one run, and offers cancel
+// Shows queue position or live status for one task, and offers cancel
 export default function ProgressPage() {
   const { t } = useTranslation()
   const { taskId = "" } = useParams()
-  const [status, setStatus] = useState<RunStatus | null>(null)
+  const [status, setStatus] = useState<Task | null>(null)
   const [unavailable, setUnavailable] = useState(false)
   const [cancelled, setCancelled] = useState(false)
   const [loadError, setLoadError] = useState("")
@@ -28,10 +28,10 @@ export default function ProgressPage() {
     let stopped = false
     let timer = 0
 
-    // Loads status once and schedules the next poll while the run is active
+    // Loads status once and schedules the next poll while the task is active
     async function poll() {
       try {
-        const next = await getRunStatus(taskId)
+        const next = await getTask(taskId)
         if (stopped) {
           return
         }
@@ -67,7 +67,7 @@ export default function ProgressPage() {
     }
   }, [taskId, cancelled, t])
 
-  // Cancels the run, drops the stored id, and shows that no report was kept
+  // Cancels the task, drops the stored id, and shows that no report was kept
   async function onCancel() {
     if (!taskId) {
       return
@@ -75,7 +75,7 @@ export default function ProgressPage() {
     setCancelling(true)
     setCancelError("")
     try {
-      await cancelRun(taskId)
+      await cancelTask(taskId)
       removeTaskId(taskId)
       setCancelled(true)
     } catch (error) {
@@ -110,7 +110,7 @@ export default function ProgressPage() {
       {!cancelled && !unavailable && status?.state === "queued" ? (
         <div className="flex flex-col gap-1">
           <p>{t("progress.queued")}</p>
-          <p>{t("progress.runsAhead", { count: status.runsAhead })}</p>
+          <p>{t("progress.tasksAhead", { count: status.tasksAhead })}</p>
           {status.statusLine ? <p>{status.statusLine}</p> : null}
         </div>
       ) : null}

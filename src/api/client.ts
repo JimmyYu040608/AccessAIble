@@ -1,13 +1,13 @@
 import type {
-  CreateRunInput,
-  CreateRunResponse,
+  CreateTaskInput,
+  CreateTaskResponse,
   ReportObject,
-  RunStatus,
+  Task,
 } from "./types"
 
 export const API_BASE_URL = "http://127.0.0.1:8000"
 
-// Carries an HTTP status so pages can tell a missing run from a failed request
+// Carries an HTTP status so pages can tell a missing task from a failed request
 export class ApiError extends Error {
   status: number
 
@@ -20,7 +20,7 @@ export class ApiError extends Error {
 
 // Builds the draft path for one report image
 export function reportImageUrl(taskId: string, imageId: string): string {
-  return `${API_BASE_URL}/runs/${encodeURIComponent(taskId)}/report-images/${encodeURIComponent(imageId)}`
+  return `${API_BASE_URL}/tasks/${encodeURIComponent(taskId)}/report/images/${encodeURIComponent(imageId)}`
 }
 
 // Reads JSON from a response and turns a failed status into ApiError
@@ -40,8 +40,8 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
   }
 }
 
-// Creates a run and returns the task id from the draft API
-export async function createRun(input: CreateRunInput): Promise<CreateRunResponse> {
+// Creates a task and returns the task id from the draft API
+export async function createTask(input: CreateTaskInput): Promise<CreateTaskResponse> {
   const body = new FormData()
   body.append("url", input.url)
   body.append("expectedUserFlow", input.expectedUserFlow)
@@ -50,32 +50,32 @@ export async function createRun(input: CreateRunInput): Promise<CreateRunRespons
   body.append("reportLanguage", input.reportLanguage)
   body.append("warningAcknowledged", input.warningAcknowledged ? "true" : "false")
 
-  const response = await request("/runs", { method: "POST", body })
-  const payload = await readJson<CreateRunResponse>(response)
+  const response = await request("/tasks", { method: "POST", body })
+  const payload = await readJson<CreateTaskResponse>(response)
   if (!payload.taskId) {
-    throw new ApiError("Create run response missing taskId", response.status)
+    throw new ApiError("Create task response missing taskId", response.status)
   }
   return payload
 }
 
-// Loads the current status for one run
-export async function getRunStatus(taskId: string): Promise<RunStatus> {
-  const response = await request(`/runs/${encodeURIComponent(taskId)}`)
-  return readJson<RunStatus>(response)
+// Loads the stored task, including status, for one task id
+export async function getTask(taskId: string): Promise<Task> {
+  const response = await request(`/tasks/${encodeURIComponent(taskId)}`)
+  return readJson<Task>(response)
 }
 
-// Asks the API to delete one run
-export async function cancelRun(taskId: string): Promise<void> {
-  const response = await request(`/runs/${encodeURIComponent(taskId)}/cancel`, {
-    method: "POST",
+// Asks the API to delete one task
+export async function cancelTask(taskId: string): Promise<void> {
+  const response = await request(`/tasks/${encodeURIComponent(taskId)}`, {
+    method: "DELETE",
   })
   if (!response.ok) {
     throw new ApiError(response.statusText || "Request failed", response.status)
   }
 }
 
-// Loads the stored report object for one run
+// Loads the stored report object for one task
 export async function getReport(taskId: string): Promise<ReportObject> {
-  const response = await request(`/runs/${encodeURIComponent(taskId)}/report`)
+  const response = await request(`/tasks/${encodeURIComponent(taskId)}/report`)
   return readJson<ReportObject>(response)
 }

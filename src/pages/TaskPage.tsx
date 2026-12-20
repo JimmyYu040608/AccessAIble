@@ -1,21 +1,21 @@
 import { useState, type FormEvent } from "react"
 import { useNavigate } from "react-router"
 import { useTranslation } from "react-i18next"
-import { createRun } from "@/api/client"
-import type { ReportLanguage, RunField } from "@/api/types"
+import { createTask } from "@/api/client"
+import type { ReportLanguage, TaskField } from "@/api/types"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { appendTaskId } from "@/taskIds"
 import { isLocalOrPrivateUrl } from "@/privateAddress"
 
-type FieldRow = RunField & { id: string }
+type FieldRow = TaskField & { id: string }
 
 // Builds an empty field row for the task form
 function emptyField(id: string): FieldRow {
   return { id, name: "", value: "" }
 }
 
-// Collects the run inputs and starts a review
+// Collects the task inputs and starts a review
 export default function TaskPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -45,7 +45,7 @@ export default function TaskPage() {
   }
 
   // Updates one property of a field row
-  function updateField(id: string, key: keyof RunField, value: string) {
+  function updateField(id: string, key: keyof TaskField, value: string) {
     setFields((current) =>
       current.map((field) => (field.id === id ? { ...field, [key]: value } : field)),
     )
@@ -91,11 +91,11 @@ export default function TaskPage() {
       return
     }
 
-    // Disable the start button while the run is being created
+    // Disable the start button while the task is being created
     setSubmitting(true)
     try {
-      // Send the trimmed form values to the backend and wait for the new run
-      const created = await createRun({
+      // Send the trimmed form values to the backend and wait for the new task
+      const created = await createTask({
         url: url.trim(),
         expectedUserFlow: expectedUserFlow.trim(),
         // Drop blank field rows, then trim the remaining name and value
@@ -111,10 +111,10 @@ export default function TaskPage() {
       })
       // Remember the new task id so it can be listed later
       appendTaskId(created.taskId)
-      // Open the page for the run that was just created
+      // Open the page for the task that was just created
       navigate(`/tasks/${created.taskId}`)
     } catch {
-      // Show a generic error if creating the run failed
+      // Show a generic error if creating the task failed
       setError(t("task.createError"))
     } finally {
       // Re-enable the start button whether the request succeeded or failed

@@ -10,7 +10,6 @@ English interface text uses the English term. Traditional Chinese interface text
 | --- | --- | --- |
 | AccessAIble | AccessAIble | The product. A website that reviews another website for user experience and accessibility |
 | review | 評估 | The user-facing name for one evaluation of a target site |
-| run | — | The stored job behind a review. The API and run folders use this name |
 | user experience | 使用體驗 | How easily a person can use the target site |
 | accessibility | 無障礙 | Whether people with different abilities can use the target site |
 
@@ -35,7 +34,7 @@ English interface text uses the English term. Traditional Chinese interface text
 
 | English | Traditional Chinese | Meaning |
 | --- | --- | --- |
-| task id | — | The 32-character id of one run. Routes and local storage use this id |
+| task id | — | The 32-character id of one task. Task routes, including the nested report routes, and local storage use this id |
 | round | 階段 | One pass of the review: `predefined`, `expected_user_flow`, `optional`, or `freestyle` |
 | standard checks | 標準檢查 | The interface name for the `predefined` round |
 | further review | 進一步評估 | The interface name for the `freestyle` round |

@@ -26,7 +26,7 @@
     "title": "開始評估",
     "intro": "請描述網站，以及預期操作流程。AccessAIble 會使用實際運作的網址，因此測試紀錄可能留在該網站。",
     "urlLabel": "網站網址",
-    "urlPlaceholder": "https://example.gov/apply",
+    "urlPlaceholder": "https://example.com/apply",
     "urlPrivateWarning": "這個網址看起來是本機或私人網絡地址。AccessAIble 只評估公開網站。你可以繼續編輯，但網址必須是公開地址，評估才能開始。",
     "urlPrivateBlocked": "網址仍是本機或私人網絡地址時，無法開始評估。",
     "expectedUserFlowLabel": "預期操作流程",
@@ -53,7 +53,7 @@
   "progress": {
     "title": "評估進度",
     "queued": "這項評估正在等候開始。",
-    "runsAhead": "前面尚有 {{count}} 項評估",
+    "tasksAhead": "前面尚有 {{count}} 項評估",
     "running": "這項評估正在進行。",
     "round": "階段",
     "viewport": "瀏覽器設定",

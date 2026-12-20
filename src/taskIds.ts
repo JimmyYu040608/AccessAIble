@@ -31,7 +31,7 @@ export function appendTaskId(taskId: string): void {
   writeTaskIds([...taskIds, taskId])
 }
 
-// Drops a task id after this browser cancels that run
+// Drops a task id after this browser cancels that task
 export function removeTaskId(taskId: string): void {
   writeTaskIds(readTaskIds().filter((id) => id !== taskId))
 }
