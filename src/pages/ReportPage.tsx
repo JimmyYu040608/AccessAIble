@@ -17,7 +17,6 @@ import { cn } from "cn"
 
 const CONTENTS = [
   { id: "conclusion", label: "report.conclusion" },
-  { id: "workflow", label: "report.workflow" },
   { id: "findings", label: "report.findings" },
   { id: "incomplete", label: "report.incomplete" },
 ] as const
@@ -181,30 +180,6 @@ export default function ReportPage() {
                     {conclusion || t("report.conclusionBody")}
                   </CardDescription>
                 </CardHeader>
-              </Card>
-
-              <Card id="workflow" className="rounded-md">
-                <CardHeader>
-                  <p className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                    {t("report.workflow")}
-                  </p>
-                  <CardTitle className="text-xl">{t("report.workflowTitle")}</CardTitle>
-                  <CardDescription>{t("report.workflowBody")}</CardDescription>
-                </CardHeader>
-                <CardContent className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-md border p-3">
-                    <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-                      {t("report.matchedTitle")}
-                    </p>
-                    <p className="mt-2 text-sm text-muted-foreground">{t("report.matchedBody")}</p>
-                  </div>
-                  <div className="rounded-md border p-3">
-                    <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-                      {t("report.differedTitle")}
-                    </p>
-                    <p className="mt-2 text-sm text-muted-foreground">{t("report.differedBody")}</p>
-                  </div>
-                </CardContent>
               </Card>
 
               <Card id="findings" className="rounded-md">

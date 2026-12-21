@@ -21,7 +21,7 @@ The target users are business people and vibe-coders who want to review a site t
 | Page | Route | Role |
 | --- | --- | --- |
 | Landing | `/` | Explains the product and leads to a review and the report list |
-| Task form | `/tasks` | Collects the site address, expected user flow, field values, optional second workflow, report language, and leftover-records acknowledgment |
+| Task form | `/tasks` | Collects the site address, field values, optional custom workflow, report language, and leftover-records acknowledgment |
 | Progress | `/tasks/:taskId` | Polls one task, shows the inferred round and browser-setup table, and offers cancel or the finished report |
 | Report list | `/reports` | Lists the tasks this browser has started, with site, status, report language, and a progress or report link |
 | Report | `/reports/:taskId` | Renders the provisional report layout for one stored report object and the images it names |
@@ -85,7 +85,7 @@ Start AccessAIble-Backend as well when you want the pages to create, poll, cance
 
 ## TODO
 
-- Glossary terms are temporary. Revise them until the UI wording is natural and concise. The current glossary only proposes that some phrases, such as "expected user flow" (is used to refer to "happy path"), should stay stable.
+- Glossary terms are temporary. Revise them until the UI wording is natural and concise.
 - The predefined round workflow, and the scope and instructions of the freestyle round, are not confirmed.
 - The report schema is not decided. The report page uses a provisional layout until that schema exists.
 - The AI connection and AI workflow are not set up, including the AI entry point.

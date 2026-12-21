@@ -2,7 +2,7 @@ export type ReportLanguage = "en" | "zh-Hant"
 
 export type TaskState = "queued" | "running" | "finished"
 
-export type TaskRound = "predefined" | "expected_user_flow" | "optional" | "freestyle"
+export type TaskRound = "predefined" | "custom_workflow" | "freestyle"
 
 // Device type that a task is performed on
 export type TaskViewport =
@@ -20,9 +20,8 @@ export type TaskField = {
 // The input parameters for creating a task
 export type CreateTaskInput = {
   url: string
-  expectedUserFlow: string
   fields: TaskField[]
-  optionalWorkflow: string
+  customWorkflow: string
   reportLanguage: ReportLanguage
   warningAcknowledged: boolean
 }
@@ -36,9 +35,8 @@ export type CreateTaskResponse = {
 export type Task = {
   taskId: string
   url: string
-  expectedUserFlow: string
   fields: TaskField[]
-  optionalWorkflow: string
+  customWorkflow: string
   reportLanguage: ReportLanguage
   warningAcknowledged: boolean
   state: TaskState

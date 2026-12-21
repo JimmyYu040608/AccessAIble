@@ -26,16 +26,16 @@ English interface text uses the English term. Traditional Chinese interface text
 | English | Traditional Chinese | Meaning |
 | --- | --- | --- |
 | site address | 網站網址 | The public URL of the target site |
-| expected user flow | 預期操作流程 | The prose description of how a user is meant to open the target site, complete the task, and finish. Code keys: `expectedUserFlow`, round id `expected_user_flow` |
 | field values | 欄位內容 | Names and values the review should type, including a test login when the target site needs one |
-| optional second workflow | 選填的第二條流程 | An extra path the owner wants tried. Code key: `optionalWorkflow`. Round id: `optional` |
+| custom workflow | 自訂流程 | An optional path the owner wants tried. Code key: `customWorkflow`. Round id: `custom_workflow` |
 
 ## A review in progress
 
 | English | Traditional Chinese | Meaning |
 | --- | --- | --- |
 | task id | — | The 32-character id of one task. Task routes, including the nested report routes, and local storage use this id |
-| round | 階段 | One pass of the review: `predefined`, `expected_user_flow`, `optional`, or `freestyle` |
+| round | 階段 | One pass of the review: `predefined`, `custom_workflow`, or `freestyle` |
 | standard checks | 標準檢查 | The interface name for the `predefined` round |
-| further review | 進一步評估 | The interface name for the `freestyle` round |
+| custom workflow | 自訂流程 | The interface name for the `custom_workflow` round |
+| AI in-depth review | AI 深入評估 | The interface name for the `freestyle` round |
 | browser setup | 瀏覽器設定 | One browser and layout pair, such as desktop Chromium. The API field is `viewport` |

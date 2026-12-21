@@ -44,9 +44,8 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
 export async function createTask(input: CreateTaskInput): Promise<CreateTaskResponse> {
   const body = new FormData()
   body.append("url", input.url)
-  body.append("expectedUserFlow", input.expectedUserFlow)
   body.append("fields", JSON.stringify(input.fields))
-  body.append("optionalWorkflow", input.optionalWorkflow)
+  body.append("customWorkflow", input.customWorkflow)
   body.append("reportLanguage", input.reportLanguage)
   body.append("warningAcknowledged", input.warningAcknowledged ? "true" : "false")
 

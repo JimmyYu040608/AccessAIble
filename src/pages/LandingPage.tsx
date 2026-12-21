@@ -16,14 +16,12 @@ const PROCEED_STEPS = [
   { title: "landing.proceedsStep1Title", body: "landing.proceedsStep1Body" },
   { title: "landing.proceedsStep2Title", body: "landing.proceedsStep2Body" },
   { title: "landing.proceedsStep3Title", body: "landing.proceedsStep3Body" },
-  { title: "landing.proceedsStep4Title", body: "landing.proceedsStep4Body" },
 ] as const
 
 const PROVIDE_ITEMS = [
   "landing.providesItemUrl",
-  "landing.providesItemFlow",
   "landing.providesItemFields",
-  "landing.providesItemOptional",
+  "landing.providesItemCustom",
   "landing.providesItemLanguage",
 ] as const
 

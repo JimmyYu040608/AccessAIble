@@ -27,8 +27,7 @@ const POLL_MS = 1000
 
 const ROUNDS: TaskRound[] = [
   "predefined",
-  "expected_user_flow",
-  "optional",
+  "custom_workflow",
   "freestyle",
 ]
 
@@ -41,9 +40,9 @@ const VIEWPORTS: TaskViewport[] = [
 
 type CellState = "waiting" | "inProgress" | "finished" | "skipped"
 
-// Infers one case cell from the current round, browser setup, and optional workflow
+// Infers one case cell from the current round, browser setup, and custom workflow
 function caseState(task: Task, round: TaskRound, viewport: TaskViewport): CellState {
-  if (round === "optional" && task.optionalWorkflow.trim() === "") {
+  if (round === "custom_workflow" && task.customWorkflow.trim() === "") {
     return "skipped"
   }
   if (task.state === "queued") {

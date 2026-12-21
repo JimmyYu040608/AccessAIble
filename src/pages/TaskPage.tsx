@@ -42,10 +42,9 @@ export default function TaskPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [url, setUrl] = useState("")
-  const [expectedUserFlow, setExpectedUserFlow] = useState("")
   const [fields, setFields] = useState<FieldRow[]>([emptyField("field-1")])
   const [nextFieldNumber, setNextFieldNumber] = useState(2)
-  const [optionalWorkflow, setOptionalWorkflow] = useState("")
+  const [customWorkflow, setCustomWorkflow] = useState("")
   const [reportLanguage, setReportLanguage] = useState<ReportLanguage>("en")
   const [acknowledged, setAcknowledged] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -56,7 +55,6 @@ export default function TaskPage() {
   const canStart =
     acknowledged &&
     url.trim() !== "" &&
-    expectedUserFlow.trim() !== "" &&
     !privateUrl &&
     !submitting
 
@@ -105,11 +103,6 @@ export default function TaskPage() {
       setError(t("task.needUrl"))
       return
     }
-    // Stop if the expected user flow is empty
-    if (!expectedUserFlow.trim()) {
-      setError(t("task.needExpectedUserFlow"))
-      return
-    }
     // Stop if the URL points at a local or private address
     if (privateUrl) {
       setError(t("task.urlPrivateBlocked"))
@@ -127,7 +120,6 @@ export default function TaskPage() {
       // Send the trimmed form values to the backend and wait for the new task
       const created = await createTask({
         url: url.trim(),
-        expectedUserFlow: expectedUserFlow.trim(),
         // Drop blank field rows, then trim the remaining name and value
         fields: fields
           .filter((field) => field.name.trim() || field.value.trim())
@@ -135,7 +127,7 @@ export default function TaskPage() {
             name: field.name.trim(),
             value: field.value.trim(),
           })),
-        optionalWorkflow: optionalWorkflow.trim(),
+        customWorkflow: customWorkflow.trim(),
         reportLanguage,
         warningAcknowledged: acknowledged,
       })
@@ -180,17 +172,6 @@ export default function TaskPage() {
                 {privateUrl ? (
                   <span className="text-sm text-destructive">{t("task.urlPrivateWarning")}</span>
                 ) : null}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="expected-user-flow">{t("task.expectedUserFlowLabel")}</Label>
-                <p className="text-sm text-muted-foreground">{t("task.expectedUserFlowHint")}</p>
-                <Textarea
-                  id="expected-user-flow"
-                  className="min-h-28 bg-card"
-                  value={expectedUserFlow}
-                  onChange={(event) => setExpectedUserFlow(event.target.value)}
-                />
               </div>
 
               <fieldset className="flex flex-col gap-3">
@@ -247,14 +228,14 @@ export default function TaskPage() {
               </fieldset>
 
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="optional-workflow">{t("task.optionalTitle")}</Label>
-                <p className="text-sm text-muted-foreground">{t("task.optionalHint")}</p>
+                <Label htmlFor="custom-workflow">{t("task.customWorkflowLabel")}</Label>
+                <p className="text-sm text-muted-foreground">{t("task.customWorkflowHint")}</p>
                 <Textarea
-                  id="optional-workflow"
+                  id="custom-workflow"
                   className="min-h-24 bg-card"
-                  value={optionalWorkflow}
-                  onChange={(event) => setOptionalWorkflow(event.target.value)}
-                  placeholder={t("task.optionalPlaceholder")}
+                  value={customWorkflow}
+                  onChange={(event) => setCustomWorkflow(event.target.value)}
+                  placeholder={t("task.customWorkflowPlaceholder")}
                 />
               </div>
 
