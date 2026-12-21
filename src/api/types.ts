@@ -2,6 +2,8 @@ export type ReportLanguage = "en" | "zh-Hant"
 
 export type TaskState = "queued" | "running" | "finished"
 
+export type TaskAccess = "guest" | "account"
+
 export type TaskRound = "predefined" | "custom_workflow" | "freestyle"
 
 // Device type that a task is performed on
@@ -39,6 +41,7 @@ export type Task = {
   customWorkflow: string
   reportLanguage: ReportLanguage
   warningAcknowledged: boolean
+  access: TaskAccess
   state: TaskState
   tasksAhead: number
   round: string
@@ -50,4 +53,21 @@ export type Task = {
 export type ReportObject = {
   images?: unknown
   [key: string]: unknown
+}
+
+// Credentials sent to the demo login route
+export type LoginInput = {
+  email: string
+  password: string
+}
+
+// Token and email returned by a successful demo login
+export type LoginResponse = {
+  token: string
+  email: string
+}
+
+// The signed-in demo account
+export type CurrentUser = {
+  email: string
 }

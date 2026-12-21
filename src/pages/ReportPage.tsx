@@ -112,6 +112,7 @@ export default function ReportPage() {
   const conclusion = report ? reportText(report, "conclusion") : ""
   const languageLabel =
     task?.reportLanguage === "zh-Hant" ? t("report.languageZh") : t("report.languageEn")
+  const guestReport = task !== null && task.access !== "account"
 
   return (
     <div className="flex flex-col gap-6">
@@ -142,6 +143,9 @@ export default function ReportPage() {
               ) : (
                 <p className="text-sm text-muted-foreground">{t("report.stored")}</p>
               )}
+              {guestReport ? (
+                <p className="text-sm text-muted-foreground">{t("report.guestRound")}</p>
+              ) : null}
             </div>
             <Link
               to="/reports"
@@ -264,6 +268,24 @@ export default function ReportPage() {
                   </Badge>
                 </CardContent>
               </Card>
+
+              {guestReport ? (
+                <Card className="rounded-md">
+                  <CardHeader>
+                    <CardTitle>{t("report.guestPromoTitle")}</CardTitle>
+                    <CardDescription>{t("report.guestPromoBody")}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Link
+                      to="/login"
+                      state={{ from: `/reports/${taskId}` }}
+                      className={cn(buttonVariants({ size: "lg" }), "h-10 px-4")}
+                    >
+                      {t("report.guestPromoLogin")}
+                    </Link>
+                  </CardContent>
+                </Card>
+              ) : null}
             </div>
           </div>
         </>

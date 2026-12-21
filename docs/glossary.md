@@ -20,6 +20,10 @@ English interface text uses the English term. Traditional Chinese interface text
 | site owner | 網站負責人 | The person who submits a target site for review |
 | target site | 目標網站 | The live website being reviewed |
 | user | 使用者 | A person who uses the target site |
+| guest | 訪客 | A person using AccessAIble without logging in |
+| login | 登入 | Signing in to the demo account |
+| sign up | 註冊 | The account-creation form. This demo does not create accounts |
+| log out | 登出 | Ending the demo login session |
 
 ## Review inputs
 

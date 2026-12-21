@@ -42,6 +42,9 @@ type CellState = "waiting" | "inProgress" | "finished" | "skipped"
 
 // Infers one case cell from the current round, browser setup, and custom workflow
 function caseState(task: Task, round: TaskRound, viewport: TaskViewport): CellState {
+  if (task.access !== "account" && (round === "custom_workflow" || round === "freestyle")) {
+    return "skipped"
+  }
   if (round === "custom_workflow" && task.customWorkflow.trim() === "") {
     return "skipped"
   }

@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router"
 import { useTranslation } from "react-i18next"
+import AccountMenu from "@/components/AccountMenu"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { cn } from "cn"
 
@@ -39,6 +40,7 @@ export default function AppLayout() {
               </NavLink>
             </nav>
             <LanguageSwitcher />
+            <AccountMenu />
           </div>
         </div>
       </header>

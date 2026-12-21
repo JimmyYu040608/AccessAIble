@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import { Plus } from "lucide-react"
 import { createTask } from "@/api/client"
 import type { ReportLanguage, TaskField } from "@/api/types"
+import { useAuth } from "@/auth/useAuth"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -41,6 +42,8 @@ function emptyField(id: string): FieldRow {
 export default function TaskPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const { session } = useAuth()
+  const loggedIn = session !== null
   const [url, setUrl] = useState("")
   const [fields, setFields] = useState<FieldRow[]>([emptyField("field-1")])
   const [nextFieldNumber, setNextFieldNumber] = useState(2)
@@ -127,7 +130,7 @@ export default function TaskPage() {
             name: field.name.trim(),
             value: field.value.trim(),
           })),
-        customWorkflow: customWorkflow.trim(),
+        customWorkflow: loggedIn ? customWorkflow.trim() : "",
         reportLanguage,
         warningAcknowledged: acknowledged,
       })
@@ -227,16 +230,34 @@ export default function TaskPage() {
                 </Button>
               </fieldset>
 
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="custom-workflow">{t("task.customWorkflowLabel")}</Label>
-                <p className="text-sm text-muted-foreground">{t("task.customWorkflowHint")}</p>
-                <Textarea
-                  id="custom-workflow"
-                  className="min-h-24 bg-card"
-                  value={customWorkflow}
-                  onChange={(event) => setCustomWorkflow(event.target.value)}
-                  placeholder={t("task.customWorkflowPlaceholder")}
-                />
+              <div className="relative flex flex-col gap-1.5">
+                <div
+                  className={cn("flex flex-col gap-1.5", !loggedIn && "pointer-events-none opacity-40")}
+                  aria-hidden={!loggedIn}
+                >
+                  <Label htmlFor="custom-workflow">{t("task.customWorkflowLabel")}</Label>
+                  <p className="text-sm text-muted-foreground">{t("task.customWorkflowHint")}</p>
+                  <Textarea
+                    id="custom-workflow"
+                    className="min-h-24 bg-card"
+                    value={customWorkflow}
+                    onChange={(event) => setCustomWorkflow(event.target.value)}
+                    placeholder={t("task.customWorkflowPlaceholder")}
+                    disabled={!loggedIn}
+                  />
+                </div>
+                {!loggedIn ? (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-md bg-muted/80 p-4 text-center">
+                    <p className="text-sm font-medium">{t("task.customWorkflowLocked")}</p>
+                    <Link
+                      to="/login"
+                      state={{ from: "/tasks" }}
+                      className={cn(buttonVariants({ size: "lg" }), "h-10 px-4")}
+                    >
+                      {t("task.customWorkflowLogin")}
+                    </Link>
+                  </div>
+                ) : null}
               </div>
 
               <div className="flex flex-col gap-1.5">
